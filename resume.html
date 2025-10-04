@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume | Dylan Hagedorn</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Resume</h1>
+    <nav class="navbar">
+      <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle mobile menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="resume.html" class="active">Resume</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <p>Below is my current resume:</p>
+    <iframe src="pdfs/Dylan Hagedorn - Resume - MSIS.pdf"
+            width="100%" height="800px" title="Resume PDF"></iframe>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Dylan Hagedorn</p>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      const navMenu = document.querySelector('.nav-menu');
+      const toggleButton = document.querySelector('.mobile-menu-toggle');
+      
+      navMenu.classList.toggle('active');
+      toggleButton.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>

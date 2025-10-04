@@ -1,0 +1,38 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "msedge",
+            "request": "launch",
+            "name": "Open Home Page",
+            "file": "/Users/dylanhagedorn/Downloads/AiDD - Assignment 5/index.html"
+        },
+        {
+            "type": "msedge",
+            "request": "launch",
+            "name": "Open About Page",
+            "file": "/Users/dylanhagedorn/Downloads/AiDD - Assignment 5/about.html"
+        },
+        {
+            "type": "msedge",
+            "request": "launch",
+            "name": "Open Resume Page",
+            "file": "/Users/dylanhagedorn/Downloads/AiDD - Assignment 5/resume.html"
+        },
+        {
+            "type": "msedge",
+            "request": "launch",
+            "name": "Open Projects Page",
+            "file": "/Users/dylanhagedorn/Downloads/AiDD - Assignment 5/projects.html"
+        },
+        {
+            "type": "msedge",
+            "request": "launch",
+            "name": "Open Contact Page",
+            "file": "/Users/dylanhagedorn/Downloads/AiDD - Assignment 5/contact.html"
+        }
+    ]
+}
