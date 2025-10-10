@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You | Dylan Hagedorn</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Thank You!</h1>
+  </header>
+
+  <main>
+    {% if fname and lname %}
+      <p>Thank you, {{ fname }} {{ lname }}! Your form has been submitted successfully.</p>
+    {% else %}
+      <p>Your form has been submitted successfully.</p>
+    {% endif %}
+    <p>I appreciate your interest and will get back to you soon.</p>
+    <a href="{{ url_for('index') }}" class="button">Return Home</a>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Dylan Hagedorn</p>
+  </footer>
+</body>
+</html>

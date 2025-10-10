@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Dylan Hagedorn</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Contact Me</h1>
+    <nav class="navbar">
+      <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle mobile menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About Me</a></li>
+        <li><a href="{{ url_for('resume') }}">Resume</a></li>
+        <li><a href="{{ url_for('projects') }}">Projects</a></li>
+        <li><a href="{{ url_for('contact') }}" class="active">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <p>You can reach me by email at 
+      <a href="mailto:dyhagedo@iu.edu">dyhagedo@iu.edu</a>,  
+      or connect on 
+      <a href="https://www.linkedin.com/in/dylan-hagedorn" target="_blank" rel="noopener">LinkedIn</a> and 
+      <a href="https://github.com/dyhagedo-ops" target="_blank" rel="noopener">GitHub</a>.
+    </p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for message in messages %}
+            <div class="flash-message">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('submit_contact') }}" method="post" class="contact-form" onsubmit="return validateForm()">
+      <label for="fname">First Name:</label>
+      <input type="text" id="fname" name="fname" required>
+
+      <label for="lname">Last Name:</label>
+      <input type="text" id="lname" name="lname" required>
+
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$">
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" required minlength="8">
+
+      <label for="confirm">Confirm Password:</label>
+      <input type="password" id="confirm" name="confirm" required minlength="8">
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <script>
+      function validateForm() {
+        // Clear any previous error messages
+        clearErrors();
+        
+        const fname = document.getElementById('fname').value.trim();
+        const lname = document.getElementById('lname').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const confirm = document.getElementById('confirm').value;
+        
+        let hasError = false;
+        
+        // Validate required fields
+        if (!fname) {
+          showError('fname', 'First Name is required.');
+          hasError = true;
+        }
+        
+        if (!lname) {
+          showError('lname', 'Last Name is required.');
+          hasError = true;
+        }
+        
+        if (!email) {
+          showError('email', 'Email Address is required.');
+          hasError = true;
+        } else if (!isValidEmail(email)) {
+          showError('email', 'Please enter a valid email address.');
+          hasError = true;
+        }
+        
+        if (!password) {
+          showError('password', 'Password is required.');
+          hasError = true;
+        } else if (password.length < 8) {
+          showError('password', 'Password must be at least 8 characters long.');
+          hasError = true;
+        }
+        
+        if (!confirm) {
+          showError('confirm', 'Please confirm your password.');
+          hasError = true;
+        } else if (password !== confirm) {
+          showError('confirm', 'Passwords do not match.');
+          hasError = true;
+        }
+        
+        return !hasError;
+      }
+      
+      function showError(fieldId, message) {
+        const field = document.getElementById(fieldId);
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'error-message';
+        errorDiv.textContent = message;
+        errorDiv.style.color = 'red';
+        errorDiv.style.fontSize = '0.9em';
+        errorDiv.style.marginTop = '5px';
+        field.parentNode.insertBefore(errorDiv, field.nextSibling);
+        field.style.borderColor = 'red';
+      }
+      
+      function clearErrors() {
+        const errorMessages = document.querySelectorAll('.error-message');
+        errorMessages.forEach(error => error.remove());
+        
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => input.style.borderColor = '');
+      }
+      
+      function isValidEmail(email) {
+        const emailPattern = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i;
+        return emailPattern.test(email);
+      }
+
+      function toggleMobileMenu() {
+        const navMenu = document.querySelector('.nav-menu');
+        const toggleButton = document.querySelector('.mobile-menu-toggle');
+        
+        navMenu.classList.toggle('active');
+        toggleButton.classList.toggle('active');
+      }
+    </script>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Dylan Hagedorn</p>
+  </footer>
+</body>
+</html>

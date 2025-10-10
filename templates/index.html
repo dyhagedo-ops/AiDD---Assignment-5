@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dylan Hagedorn | Home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Dylan Hagedorn</h1>
+    <nav class="navbar">
+      <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle mobile menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      <ul class="nav-menu">
+        <li><a href="{{ url_for('index') }}" class="active">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About Me</a></li>
+        <li><a href="{{ url_for('resume') }}">Resume</a></li>
+        <li><a href="{{ url_for('projects') }}">Projects</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Welcome!</h2>
+      <p>I'm Dylan Hagedorn from Santa Claus, Indiana, and a graduate of Indiana University's Kelley School of Business, where I earned my Bachelor of Science in Business with a major in Economic Consulting and a minor in Mathematics. I am currently pursuing my Master of Science in Information Systems (MSIS) at Kelley, with a strong interest in cybersecurity and IT audit. I enjoy working out, sports, and spending time outdoors on my family's farm, which has instilled in me a hands-on, analytical approach to problem-solving. My passion lies in leveraging technology and data to strengthen organizational security and create solutions that drive efficiency, trust, and resilience in the digital era.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Dylan Hagedorn</p>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      const navMenu = document.querySelector('.nav-menu');
+      const toggleButton = document.querySelector('.mobile-menu-toggle');
+      
+      navMenu.classList.toggle('active');
+      toggleButton.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
