@@ -26,21 +26,77 @@
   </header>
 
   <main>
-    <section class="project">
-      <h2>Economic Consulting Capstone Project</h2>
-      <p><strong>Title:</strong> The Impact of Data Center Growth on Electricity Pricing in Texas (2025)</p>
-      <p>This project examined how data center expansion influences real-time electricity prices in Texas, using ERCOT spot pricing data and fixed-effects regression methods to analyze energy market trends.</p>
-      <iframe src="{{ url_for('static', filename='pdfs/Economic Consulting Capstone Final (3).pdf') }}"
-              width="100%" height="600px" title="Economic Capstone"></iframe>
-    </section>
-
-    <section class="project">
-      <h2>Predictive Analytics Capstone Project</h2>
-      <p><strong>Title:</strong> Maintenance and Faulty Output Analysis for Apple Production Lines (2025)</p>
-      <p>This study estimated the causal effect of machine maintenance on fault rates in manufacturing using regression models in Stata to address endogeneity and panel data biases.</p>
-      <iframe src="{{ url_for('static', filename='pdfs/Capstone Predictive (1).pdf') }}"
-              width="100%" height="600px" title="Predictive Capstone"></iframe>
-    </section>
+    <div class="projects-header">
+      <h2>My Projects</h2>
+      <a href="{{ url_for('add_project') }}" class="button">Add New Project</a>
+    </div>
+    
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for message in messages %}
+            <div class="flash-message">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    
+    {% if projects %}
+      <table class="projects-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Image</th>
+            <th>Year</th>
+            <th>Category</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for project in projects %}
+            <tr>
+              <td class="title-cell">
+                <strong>{{ project.title }}</strong>
+              </td>
+              <td class="description-cell">
+                {{ project.description }}
+              </td>
+              <td class="image-cell">
+                {% if project.image_filename %}
+                  <img src="{{ url_for('static', filename='images/' + project.image_filename) }}" 
+                       alt="{{ project.title }}" 
+                       class="project-thumbnail">
+                {% else %}
+                  <span class="no-image">No Image</span>
+                {% endif %}
+              </td>
+              <td class="year-cell">
+                {{ project.year or 'N/A' }}
+              </td>
+              <td class="category-cell">
+                {{ project.category or 'N/A' }}
+              </td>
+              <td class="actions-cell">
+                {% if project.id == 1 %}
+                  <a href="{{ url_for('static', filename='pdfs/Economic Consulting Capstone Final (3).pdf') }}" 
+                     class="button-small button-primary" target="_blank">📄 View PDF</a>
+                {% elif project.id == 2 %}
+                  <a href="{{ url_for('static', filename='pdfs/Capstone Predictive (1).pdf') }}" 
+                     class="button-small button-primary" target="_blank">📄 View PDF</a>
+                {% endif %}
+                <a href="{{ url_for('edit_project', project_id=project.id) }}" class="button-small">Edit</a>
+                <a href="{{ url_for('delete_project', project_id=project.id) }}" 
+                   class="button-small button-danger"
+                   onclick="return confirm('Are you sure you want delete this project?')">Delete</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No projects found. <a href="{{ url_for('add_project') }}">Add your first project</a>!</p>
+    {% endif %}
   </main>
 
   <footer>
@@ -55,6 +111,36 @@
       navMenu.classList.toggle('active');
       toggleButton.classList.toggle('active');
     }
+
+    // Better image loading with fallback
+    document.addEventListener('DOMContentLoaded', function() {
+      const images = document.querySelectorAll('.project-image');
+      
+      images.forEach(img => {
+        // Add loading placeholder
+        img.style.backgroundColor = '#f8f8f8';
+        
+        img.addEventListener('load', function() {
+          this.style.backgroundColor = 'transparent';
+          this.style.opacity = '1';
+        });
+        
+        img.addEventListener('error', function() {
+          // If the placeholder also fails, create a text-based fallback
+          const fallback = document.createElement('div');
+          fallback.className = 'no-image';
+          fallback.textContent = 'Image Not Found';
+          fallback.style.width = '80px';
+          fallback.style.height = '60px';
+          
+          this.parentNode.replaceChild(fallback, this);
+        });
+        
+        // Set initial opacity for smooth loading
+        img.style.opacity = '0.5';
+        img.style.transition = 'opacity 0.3s ease';
+      });
+    });
   </script>
 </body>
 </html>
